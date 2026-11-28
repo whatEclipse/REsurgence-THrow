@@ -3,7 +3,7 @@ extends Node
 const SPAWN_POINT_SCENE = preload("res://scenes/entities/spawn_point.tscn")
 const MIN_SPEED = 200.0      
 const MAX_SPEED = 600.0     
-const MAX_CHARGE_DISTANCE = 175
+const MAX_CHARGE_DISTANCE = 75
 
 var starting_mouse_pos : float;
 var current_flag: RigidBody2D

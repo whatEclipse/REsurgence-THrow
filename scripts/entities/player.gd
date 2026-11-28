@@ -7,7 +7,7 @@ extends CharacterBody2D
 
 const SPEED = 100.0
 const JUMP_VELOCITY = -170.0
-const MAX_CHARGE_DISTANCE = 175
+const MAX_CHARGE_DISTANCE = 75
 var isDying = false
 var push_force = 30
 var charging := false

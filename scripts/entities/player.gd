@@ -7,9 +7,12 @@ extends CharacterBody2D
 
 const SPEED = 100.0
 const JUMP_VELOCITY = -170.0
+const MAX_CHARGE_DISTANCE = 175
 var isDying = false
 var push_force = 30
 var charging := false
+var starting_mouse_pos : float
+var holding_left_click = false
 
 var start_position: Vector2
 
@@ -58,19 +61,25 @@ func _physics_process(delta: float) -> void:
 			c.get_collider().apply_central_impulse(-c.get_normal() * push_force)
 
 func _process(delta: float) -> void:
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-		if not charging:
-			charging = true
-			aim_pivot.visible = true
-			arrow.play("default")
-		aim_pivot.look_at(get_global_mouse_position())
-	elif charging:
-		charging = false
-		aim_pivot.visible = false
-		arrow.stop()
-		var dir := -(get_global_mouse_position() - global_position).normalized()
-	if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) and charging == true:
-		aim_pivot.visible = false
+	if isDying == false:
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and holding_left_click == false:
+			holding_left_click = true
+			starting_mouse_pos = get_global_mouse_position().distance_to(global_position)
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			if not charging:
+				charging = true
+				aim_pivot.visible = true
+			aim_pivot.look_at(get_global_mouse_position())
+		elif charging:
+			charging = false
+			aim_pivot.visible = false
+			var dir := -(get_global_mouse_position() - global_position).normalized()
+		if Input.is_action_just_released("left_click"):
+			holding_left_click = false
+		if holding_left_click == true:
+			arrow.set_frame_and_progress(floor(((get_global_mouse_position().distance_to(global_position) - starting_mouse_pos) / MAX_CHARGE_DISTANCE) * 12), 0)
+		if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) and charging == true:
+			aim_pivot.visible = false
 		
 
 func die():

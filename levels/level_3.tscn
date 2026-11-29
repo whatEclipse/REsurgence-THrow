@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dnd66ee0n7o3a" path="res://scenes/menus/win_menu.tscn" id="7_wj73x"]
 [ext_resource type="PackedScene" uid="uid://b85mbrl31enfv" path="res://scenes/entities/goal.tscn" id="8_0unm6"]
 [ext_resource type="PackedScene" uid="uid://cppl13vbl5a10" path="res://scenes/backgrounds/forest_bg.tscn" id="9_q42ux"]
+[ext_resource type="PackedScene" uid="uid://ot4iigsecqol" path="res://scenes/functions/conveyor_belt_right.tscn" id="10_lsnkt"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6p2dc"]
 texture = ExtResource("1_bmgug")
@@ -200,3 +201,6 @@ mouse_filter = 1
 
 [node name="Spikes4" parent="." unique_id=508024324 instance=ExtResource("4_lfnxh")]
 position = Vector2(96, -200)
+
+[node name="ConveyorBeltRight" parent="." unique_id=2110162907 instance=ExtResource("10_lsnkt")]
+position = Vector2(79, 8)

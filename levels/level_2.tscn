@@ -150,14 +150,13 @@ position = Vector2(24, -32)
 position = Vector2(-24, -16)
 zoom = Vector2(3, 3)
 process_callback = 0
-limit_left = -182
+limit_left = -100
 limit_top = -389
 limit_right = 1332
 limit_bottom = 100
-limit_smoothed = true
 position_smoothing_enabled = true
 
-[node name="WorldBorder" parent="." unique_id=2069752206 instance=ExtResource("5_dfjjl")]
+[node name="WorldBorder" parent="." unique_id=2069752206 groups=["spawnpoint_kill_zone"] instance=ExtResource("5_dfjjl")]
 position = Vector2(628, 352)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBorder" unique_id=19658427]

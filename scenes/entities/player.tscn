@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://v7v7oai0v86a" path="res://assets/characters/slime/slime_idle_anim_strip_5.png" id="3_xavkr"]
 [ext_resource type="Texture2D" uid="uid://dg3orruwc6lee" path="res://assets/characters/slime/slime_walk_anim_strip_15.png" id="4_sesc4"]
 [ext_resource type="Texture2D" uid="uid://c3j08epb6jk0h" path="res://assets/mechanics/vector/Vector.png" id="6_d4qa6"]
+[ext_resource type="Texture2D" uid="uid://c135fdbalmanb" path="res://assets/mechanics/vector/VectorDestroy.png" id="7_ss7kx"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_flrxc"]
 size = Vector2(12, 10)
@@ -340,6 +341,42 @@ region = Rect2(48, 32, 16, 16)
 atlas = ExtResource("6_d4qa6")
 region = Rect2(0, 48, 16, 16)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_yr3on"]
+atlas = ExtResource("7_ss7kx")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2ngu4"]
+atlas = ExtResource("7_ss7kx")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jv5ih"]
+atlas = ExtResource("7_ss7kx")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n36er"]
+atlas = ExtResource("7_ss7kx")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d745t"]
+atlas = ExtResource("7_ss7kx")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_qc1tv"]
+atlas = ExtResource("7_ss7kx")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xe83n"]
+atlas = ExtResource("7_ss7kx")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cwche"]
+atlas = ExtResource("7_ss7kx")
+region = Rect2(112, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_yv3je"]
+atlas = ExtResource("7_ss7kx")
+region = Rect2(128, 0, 16, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_dnykm"]
 animations = [{
 "frames": [{
@@ -385,6 +422,38 @@ animations = [{
 "loop": 0,
 "name": &"default",
 "speed": 8.6
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yr3on")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2ngu4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jv5ih")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n36er")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_d745t")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_qc1tv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xe83n")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cwche")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_yv3je")
+}],
+"loop": 0,
+"name": &"destroying",
+"speed": 12.0
 }]
 
 [node name="Player" type="CharacterBody2D" unique_id=397778607 groups=["player"]]
@@ -420,5 +489,4 @@ z_index = 2
 position = Vector2(-25, 0)
 rotation = 4.712389
 sprite_frames = SubResource("SpriteFrames_dnykm")
-frame = 12
-frame_progress = 1.0
+frame_progress = 0.42737904

@@ -152,7 +152,7 @@ limit_bottom = 102
 limit_smoothed = true
 position_smoothing_enabled = true
 
-[node name="WorldBorder" parent="." unique_id=2069752206 instance=ExtResource("4_kx6l7")]
+[node name="WorldBorder" parent="." unique_id=2069752206 groups=["spawnpoint_kill_zone"] instance=ExtResource("4_kx6l7")]
 position = Vector2(628, 352)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBorder" unique_id=19658427]

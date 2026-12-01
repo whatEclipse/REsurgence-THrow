@@ -65,7 +65,7 @@ animations = [{
 }],
 "loop": 1,
 "name": &"walking",
-"speed": 8.0
+"speed": 12.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_d3f4h"]
@@ -93,6 +93,7 @@ target_position = Vector2(-10, 9)
 sprite_frames = SubResource("SpriteFrames_8ksrx")
 animation = &"walking"
 autoplay = "walking"
+frame_progress = 0.49566582
 
 [node name="Killzone" parent="." unique_id=2069752206 instance=ExtResource("3_5uy6h")]
 

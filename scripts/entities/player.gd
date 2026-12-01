@@ -77,9 +77,11 @@ func _process(delta: float) -> void:
 		if Input.is_action_just_released("left_click"):
 			holding_left_click = false
 		if holding_left_click == true:
+			arrow.play("default")
 			arrow.set_frame_and_progress(floor(((get_global_mouse_position().distance_to(global_position) - starting_mouse_pos) / MAX_CHARGE_DISTANCE) * 12), 0)
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) and charging == true:
 			aim_pivot.visible = false
+			
 		
 
 func die():

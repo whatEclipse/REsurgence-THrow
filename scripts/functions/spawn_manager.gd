@@ -5,7 +5,7 @@ const MIN_SPEED = 150.0
 const MAX_SPEED = 550.0     
 const MAX_CHARGE_DISTANCE = 75
 
-var starting_mouse_pos : float;
+var starting_mouse_pos : Vector2;
 var current_flag: RigidBody2D
 var _charging := false
 var _charge_time := 0.0
@@ -23,7 +23,7 @@ func _unhandled_input(event: InputEvent) -> void:
 			_charging = true
 			_charge_time = 0.0
 			if player:
-				starting_mouse_pos = player.get_global_mouse_position().distance_to(player.global_position)
+				starting_mouse_pos = player.get_global_mouse_position()
 		elif _charging:
 			_charging = false
 			_launch_flag()
@@ -42,7 +42,7 @@ func _launch_flag() -> void:
 		print("blocked: no node in 'player' group")
 		return
 
-	var to_mouse := player.get_global_mouse_position() - player.global_position
+	var to_mouse := player.get_global_mouse_position() - starting_mouse_pos
 	if to_mouse.is_zero_approx():
 		return
 
@@ -62,7 +62,7 @@ func _launch_flag() -> void:
 	current_flag.add_collision_exception_with(player)
 	
 	
-	var charge := (player.get_global_mouse_position().distance_to(player.global_position) - starting_mouse_pos)  / MAX_CHARGE_DISTANCE
+	var charge := (player.get_global_mouse_position().distance_to(starting_mouse_pos))  / MAX_CHARGE_DISTANCE
 	if charge > 1:
 		charge = 1
 	var speed := lerpf(MIN_SPEED, MAX_SPEED, charge)

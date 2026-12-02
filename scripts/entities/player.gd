@@ -11,7 +11,7 @@ const MAX_CHARGE_DISTANCE = 75
 var isDying = false
 var push_force = 30
 var charging := false
-var starting_mouse_pos : float
+var starting_mouse_pos : Vector2
 var holding_left_click = false
 
 var start_position: Vector2
@@ -64,21 +64,20 @@ func _process(delta: float) -> void:
 	if isDying == false:
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and holding_left_click == false:
 			holding_left_click = true
-			starting_mouse_pos = get_global_mouse_position().distance_to(global_position)
+			starting_mouse_pos = get_global_mouse_position()
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
+			aim_pivot.rotation = (get_global_mouse_position().angle_to_point(starting_mouse_pos))
 			if not charging:
 				charging = true
+				await arrow.frame_changed
 				aim_pivot.visible = true
-			aim_pivot.look_at(get_global_mouse_position())
 		elif charging:
 			charging = false
 			aim_pivot.visible = false
-			var dir := -(get_global_mouse_position() - global_position).normalized()
 		if Input.is_action_just_released("left_click"):
 			holding_left_click = false
 		if holding_left_click == true:
-			arrow.play("default")
-			arrow.set_frame_and_progress(floor(((get_global_mouse_position().distance_to(global_position) - starting_mouse_pos) / MAX_CHARGE_DISTANCE) * 12), 0)
+			arrow.set_frame_and_progress(floor(((get_global_mouse_position().distance_to(starting_mouse_pos)) / MAX_CHARGE_DISTANCE) * 12), 0) # 12 is the number of frames in the arrow
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) and charging == true:
 			aim_pivot.visible = false
 			

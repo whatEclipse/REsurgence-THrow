@@ -486,7 +486,7 @@ position = Vector2(0, -5)
 
 [node name="Arrow" type="AnimatedSprite2D" parent="AimPivot" unique_id=254442420]
 z_index = 2
-position = Vector2(-25, 0)
-rotation = 4.712389
+position = Vector2(25, 0)
+rotation = 1.5707964
 sprite_frames = SubResource("SpriteFrames_dnykm")
 frame_progress = 0.42737904

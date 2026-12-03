@@ -8,6 +8,7 @@ extends Control
 func _ready() -> void:
 	for level in range(1, GameData.LEVEL_COUNT + 1):
 		var buttonew = button.duplicate()
+		buttonew.focus_mode = Control.FOCUS_ALL
 		buttonew.add_theme_font_size_override("font_size", 32)
 		buttonew.add_theme_font_override("font", load("res://assets/fonts/PixeloidSans-Bold.ttf"))
 		buttonew.text = str(level)

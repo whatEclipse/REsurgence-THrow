@@ -80,9 +80,10 @@ text = "<- BACK"
 
 [node name="Button" type="Button" parent="." unique_id=1378791005]
 layout_mode = 0
-offset_left = 593.0
-offset_top = 363.0
-offset_right = 601.0
-offset_bottom = 371.0
+offset_left = -504.0
+offset_top = -427.0
+offset_right = -496.0
+offset_bottom = -419.0
+focus_mode = 0
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

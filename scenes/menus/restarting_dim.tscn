@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://bg322g5u3mta3"]
+
+[ext_resource type="Script" uid="uid://xr44oiesfw38" path="res://scripts/scene/restarting_dim.gd" id="1_lwsh0"]
+
+[node name="RestartDim" type="ColorRect" unique_id=481143401]
+z_index = 10
+offset_left = -423.0
+offset_top = -244.0
+offset_right = 466.0
+offset_bottom = 272.0
+mouse_filter = 2
+color = Color(0.039215688, 0.039215688, 0.039215688, 0)
+script = ExtResource("1_lwsh0")

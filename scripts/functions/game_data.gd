@@ -8,6 +8,7 @@ const SAVE_PATH := "user://save.cfg"
 
 var last_level: int = 1
 var sound_enabled: bool = true
+var holding_restart: bool = false
 
 func _ready() -> void:
 	load_data()
@@ -54,4 +55,9 @@ func play_next_level() -> void:
 	
 func _physics_process(_delta: float) -> void:
 	if Input.is_action_just_pressed("respawn"):
-		get_tree().reload_current_scene()
+		holding_restart = true
+		await get_tree().create_timer(1).timeout
+		if  holding_restart == true:
+			get_tree().reload_current_scene()
+	if Input.is_action_just_released("respawn"):
+		holding_restart = false

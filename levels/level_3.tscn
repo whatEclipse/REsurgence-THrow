@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://kspr25ufuj05" path="res://scenes/entities/player.tscn" id="2_20opy"]
 [ext_resource type="PackedScene" uid="uid://cremjwkeoeldt" path="res://scenes/entities/mushroom_enemy.tscn" id="3_8l0e1"]
 [ext_resource type="PackedScene" uid="uid://b30xmi50drdro" path="res://scenes/entities/coin.tscn" id="3_jq78i"]
+[ext_resource type="PackedScene" uid="uid://bg322g5u3mta3" path="res://scenes/menus/restarting_dim.tscn" id="3_lsnkt"]
 [ext_resource type="PackedScene" uid="uid://bxjn11bv610mo" path="res://scenes/entities/spikes.tscn" id="4_lfnxh"]
 [ext_resource type="PackedScene" uid="uid://ubjnosojgn3m" path="res://scenes/menus/pause_menu.tscn" id="6_lsnkt"]
 [ext_resource type="PackedScene" uid="uid://dnd66ee0n7o3a" path="res://scenes/menus/win_menu.tscn" id="7_wj73x"]
@@ -153,7 +154,10 @@ limit_right = 900
 limit_bottom = 143
 position_smoothing_enabled = true
 
+[node name="RestartDim" parent="Player" unique_id=481143401 instance=ExtResource("3_lsnkt")]
+
 [node name="Game" parent="." unique_id=818478358 instance=ExtResource("6_lsnkt")]
+visible = false
 
 [node name="Game2" parent="." unique_id=1229990638 instance=ExtResource("7_wj73x")]
 

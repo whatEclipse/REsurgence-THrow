@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://jjkxdy168w2x" path="res://assets/tilemap/Lava_tileset.png" id="2_8tsbn"]
 [ext_resource type="PackedScene" uid="uid://kspr25ufuj05" path="res://scenes/entities/player.tscn" id="3_rqsg2"]
 [ext_resource type="PackedScene" uid="uid://bxjn11bv610mo" path="res://scenes/entities/spikes.tscn" id="4_fpvgn"]
+[ext_resource type="PackedScene" uid="uid://bg322g5u3mta3" path="res://scenes/menus/restarting_dim.tscn" id="4_qhnv2"]
 [ext_resource type="PackedScene" uid="uid://blc6crh0dw2j1" path="res://scenes/functions/lava_flow.tscn" id="5_rqsg2"]
 [ext_resource type="PackedScene" uid="uid://b30xmi50drdro" path="res://scenes/entities/coin.tscn" id="6_fpvgn"]
 [ext_resource type="PackedScene" uid="uid://dbrg26dcbv0hg" path="res://scenes/backgrounds/lava_bg.tscn" id="7_fpvgn"]
@@ -306,6 +307,8 @@ limit_top = -257
 limit_right = 1300
 limit_bottom = 162
 position_smoothing_enabled = true
+
+[node name="RestartDim" parent="Player" unique_id=481143401 instance=ExtResource("4_qhnv2")]
 
 [node name="WorldBorder" parent="." unique_id=2069752206 instance=ExtResource("8_xn6mk")]
 position = Vector2(636, 161)

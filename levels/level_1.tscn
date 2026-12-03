@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://bues4n1ohyg7a" path="res://scenes/functions/killzone.tscn" id="4_kx6l7"]
 [ext_resource type="PackedScene" uid="uid://cppl13vbl5a10" path="res://scenes/backgrounds/forest_bg.tscn" id="5_n46q3"]
 [ext_resource type="PackedScene" uid="uid://bxjn11bv610mo" path="res://scenes/entities/spikes.tscn" id="7_gwceb"]
+[ext_resource type="PackedScene" uid="uid://bg322g5u3mta3" path="res://scenes/menus/restarting_dim.tscn" id="8_l53as"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_l53as"]
 texture = ExtResource("1_bswci")
@@ -151,6 +152,12 @@ limit_right = 995
 limit_bottom = 102
 limit_smoothed = true
 position_smoothing_enabled = true
+
+[node name="RestartDim" parent="Player" unique_id=481143401 instance=ExtResource("8_l53as")]
+offset_left = -293.0
+offset_top = -176.0
+offset_right = 245.0
+offset_bottom = 131.0
 
 [node name="WorldBorder" parent="." unique_id=2069752206 groups=["spawnpoint_kill_zone"] instance=ExtResource("4_kx6l7")]
 position = Vector2(628, 352)

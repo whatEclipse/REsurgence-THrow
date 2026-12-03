@@ -14,7 +14,7 @@ func _ready() -> void:
 	sound_check_box.toggled.connect(AudioManager.set_sound_enabled)
 
 func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("ui_cancel"):
+	if event.is_action_pressed("menu"):
 		toggle_pause()
 
 func toggle_pause() -> void:
@@ -35,3 +35,11 @@ func _on_level_select_pressed() -> void:
 func _on_quit_pressed() -> void:
 	get_tree().paused = false
 	get_tree().quit()
+	
+func _process(_delta: float) -> void:
+	if restart_button.has_focus() and Input.is_action_just_pressed("jump"):
+		_on_restart_pressed()
+	if level_select_button.has_focus() and Input.is_action_just_pressed("jump"):
+		_on_level_select_pressed()
+	if quit_button.has_focus() and Input.is_action_just_pressed("jump"):
+		_on_quit_pressed()

@@ -34,7 +34,7 @@ custom_minimum_size = Vector2(400, 100)
 layout_mode = 2
 theme_override_fonts/font = ExtResource("1_gsnt3")
 theme_override_font_sizes/font_size = 50
-text = "Resume
+text = "Restart
 "
 
 [node name="LevelSelectButton" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=577118781]

@@ -1,5 +1,5 @@
 extends Node2D
-var SPEED = 50
+var SPEED = 40
 
 var direction = 1
 

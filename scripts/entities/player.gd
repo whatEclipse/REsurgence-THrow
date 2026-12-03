@@ -27,7 +27,7 @@ func _physics_process(delta: float) -> void:
 			velocity += get_gravity()* delta
 
 		# Handle jump.
-		if Input.is_action_just_pressed("ui_accept") and is_on_floor():
+		if Input.is_action_just_pressed("jump") and is_on_floor():
 			velocity.y = JUMP_VELOCITY
 
 		var direction := Input.get_axis("left", "right")
@@ -47,9 +47,9 @@ func _physics_process(delta: float) -> void:
 		else:
 			animated_sprite.play("Fall")
 			
-		if direction == 1:
+		if direction > 0:
 			animated_sprite.flip_h = true;
-		if direction == -1:
+		if direction < 0:
 			animated_sprite.flip_h = false;
 
 		move_and_slide()
@@ -60,7 +60,7 @@ func _physics_process(delta: float) -> void:
 		if c.get_collider().is_in_group("pushable"):
 			c.get_collider().apply_central_impulse(-c.get_normal() * push_force)
 
-func _process(delta: float) -> void:
+func _process(_delta: float) -> void:
 	if isDying == false:
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and holding_left_click == false:
 			holding_left_click = true
@@ -69,7 +69,6 @@ func _process(delta: float) -> void:
 			aim_pivot.rotation = (get_global_mouse_position().angle_to_point(starting_mouse_pos))
 			if not charging:
 				charging = true
-				await arrow.frame_changed
 				aim_pivot.visible = true
 		elif charging:
 			charging = false

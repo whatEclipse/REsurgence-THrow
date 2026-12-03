@@ -31,6 +31,14 @@ func _on_level_select_pressed() -> void:
 
 func _on_quit_pressed() -> void:
 	get_tree().quit()
+
+func _process(_delta: float) -> void: # jump is space or joypad bottom
+	if continue_button.has_focus() and Input.is_action_just_pressed(\"jump\"):
+		_on_continue_pressed()
+	if level_select_button.has_focus() and Input.is_action_just_pressed(\"jump\"):
+		_on_level_select_pressed()
+	if quit_button.has_focus() and Input.is_action_just_pressed(\"jump\"):
+		_on_quit_pressed()
 "
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_8ksrx"]

@@ -1,9 +1,10 @@
 extends CanvasLayer
 
-@onready var restart_button: Button = $Control/CenterContainer/VBoxContainer/PlayButton
+@onready var restart_button: Button = $Control/CenterContainer/VBoxContainer/RestartButton
 @onready var level_select_button: Button = $Control/CenterContainer/VBoxContainer/LevelSelectButton
 @onready var quit_button: Button = $Control/CenterContainer/VBoxContainer/QuitButton
 @onready var sound_check_box: BaseButton = $Control/CheckButton
+
 
 func _ready() -> void:
 	print("Pause menu ready")
@@ -35,11 +36,6 @@ func _on_level_select_pressed() -> void:
 func _on_quit_pressed() -> void:
 	get_tree().paused = false
 	get_tree().quit()
-	
-func _process(_delta: float) -> void:
-	if restart_button.has_focus() and Input.is_action_just_pressed("jump"):
-		_on_restart_pressed()
-	if level_select_button.has_focus() and Input.is_action_just_pressed("jump"):
-		_on_level_select_pressed()
-	if quit_button.has_focus() and Input.is_action_just_pressed("jump"):
-		_on_quit_pressed()
+
+func _on_back_pressed() -> void:
+	get_tree().paused = false

@@ -28,7 +28,7 @@ layout_mode = 2
 theme_override_constants/separation = 32
 alignment = 1
 
-[node name="PlayButton" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=1213070887]
+[node name="RestartButton" type="Button" parent="Control/CenterContainer/VBoxContainer" unique_id=1213070887]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 100)
 layout_mode = 2

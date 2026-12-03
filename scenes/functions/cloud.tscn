@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://driy37cvb4blw"]
+
+[ext_resource type="Texture2D" uid="uid://rl0q5pl4xcyc" path="res://assets/GrassLand/Background/GrassLand_Cloud_1.png" id="1_64cu8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_8gtou"]
+atlas = ExtResource("1_64cu8")
+region = Rect2(0, 0, 64, 32)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8ksrx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_8gtou")
+}],
+"loop": 0,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_flrxc"]
+size = Vector2(60, 2)
+
+[node name="Cloud" type="AnimatableBody2D" unique_id=1860122748]
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1301118501]
+sprite_frames = SubResource("SpriteFrames_8ksrx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=27192079]
+position = Vector2(0, 3)
+shape = SubResource("RectangleShape2D_flrxc")
+one_way_collision = true

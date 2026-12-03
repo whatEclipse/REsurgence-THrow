@@ -77,3 +77,12 @@ offset_bottom = 645.0
 theme_override_fonts/font = ExtResource("3_vgm8m")
 theme_override_font_sizes/font_size = 32
 text = "<- BACK"
+
+[node name="Button" type="Button" parent="." unique_id=1378791005]
+layout_mode = 0
+offset_left = 593.0
+offset_top = 363.0
+offset_right = 601.0
+offset_bottom = 371.0
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

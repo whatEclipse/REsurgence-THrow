@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bskecvb6usjc3" path="res://scripts/functions/coin.gd" id="1_14ges"]
 [ext_resource type="Texture2D" uid="uid://cv7d4indn8gx2" path="res://assets/decorations/miscellaneous sprites/coin_anim_strip_6.png" id="2_6b0am"]
+[ext_resource type="Texture2D" uid="uid://c25otrh27frmv" path="res://assets/decorations/miscellaneous sprites/coin_pickup_anim_strip_6.png" id="3_6b0am"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_83qlk"]
 atlas = ExtResource("2_6b0am")
@@ -27,6 +28,30 @@ region = Rect2(32, 0, 8, 8)
 atlas = ExtResource("2_6b0am")
 region = Rect2(40, 0, 8, 8)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_ko7i8"]
+atlas = ExtResource("3_6b0am")
+region = Rect2(0, 0, 8, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_31rty"]
+atlas = ExtResource("3_6b0am")
+region = Rect2(8, 0, 8, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_jpo14"]
+atlas = ExtResource("3_6b0am")
+region = Rect2(16, 0, 8, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_vuabt"]
+atlas = ExtResource("3_6b0am")
+region = Rect2(24, 0, 8, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lde7u"]
+atlas = ExtResource("3_6b0am")
+region = Rect2(32, 0, 8, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxcpb"]
+atlas = ExtResource("3_6b0am")
+region = Rect2(40, 0, 8, 16)
+
 [sub_resource type="SpriteFrames" id="SpriteFrames_8ksrx"]
 animations = [{
 "frames": [{
@@ -51,18 +76,42 @@ animations = [{
 "loop": 1,
 "name": &"default",
 "speed": 8.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ko7i8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_31rty")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_jpo14")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_vuabt")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lde7u")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xxcpb")
+}],
+"loop": 0,
+"name": &"pickup",
+"speed": 10.0
 }]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_flrxc"]
 size = Vector2(6, 6)
 
 [node name="Coin" type="Node2D" unique_id=1092750886]
+z_index = 4
 script = ExtResource("1_14ges")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2137561114]
 sprite_frames = SubResource("SpriteFrames_8ksrx")
+animation = &"pickup"
 autoplay = "default"
-frame_progress = 0.958581
 
 [node name="Area2D" type="Area2D" parent="." unique_id=264667551]
 collision_layer = 2

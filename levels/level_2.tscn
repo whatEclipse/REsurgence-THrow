@@ -160,10 +160,17 @@ position_smoothing_enabled = true
 [node name="RestartDim" parent="Player" unique_id=481143401 instance=ExtResource("4_at1ld")]
 
 [node name="WorldBorder" parent="." unique_id=2069752206 groups=["spawnpoint_kill_zone"] instance=ExtResource("5_dfjjl")]
-position = Vector2(628, 352)
+position = Vector2(628, 397)
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBorder" unique_id=19658427]
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBorder" unique_id=19658427 groups=["spawnpoint_kill_zone"]]
 position = Vector2(-484, -219)
+shape = SubResource("WorldBoundaryShape2D_8ksrx")
+
+[node name="WorldBorder2" parent="." unique_id=1567671621 groups=["spawnpoint_kill_zone"] instance=ExtResource("5_dfjjl")]
+position = Vector2(1256, 794)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBorder2" unique_id=1840513863 groups=["spawnpoint_kill_zone"]]
+position = Vector2(-1109, -406)
 shape = SubResource("WorldBoundaryShape2D_8ksrx")
 
 [node name="Game" parent="." unique_id=818478358 instance=ExtResource("8_dfjjl")]

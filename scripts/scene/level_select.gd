@@ -7,7 +7,7 @@ extends Control
 
 func _ready() -> void:
 	for level in range(1, GameData.LEVEL_COUNT + 1):
-		var button := Button.new()
+		button = Button.new()
 		button.add_theme_font_size_override("font_size", 32)
 		button.add_theme_font_override("font", load("res://assets/fonts/PixeloidSans-Bold.ttf"))
 		button.text = str(level)

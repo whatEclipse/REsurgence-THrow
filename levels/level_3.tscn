@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://dnd66ee0n7o3a" path="res://scenes/menus/win_menu.tscn" id="7_wj73x"]
 [ext_resource type="PackedScene" uid="uid://b85mbrl31enfv" path="res://scenes/entities/goal.tscn" id="8_0unm6"]
 [ext_resource type="PackedScene" uid="uid://cppl13vbl5a10" path="res://scenes/backgrounds/forest_bg.tscn" id="9_q42ux"]
+[ext_resource type="PackedScene" uid="uid://bues4n1ohyg7a" path="res://scenes/functions/killzone.tscn" id="11_wj73x"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6p2dc"]
 texture = ExtResource("1_bmgug")
@@ -132,6 +133,8 @@ texture = ExtResource("1_bmgug")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_6p2dc")
 
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_0unm6"]
+
 [node name="level_3" type="Node2D" unique_id=745454971]
 
 [node name="TileMap" type="TileMap" parent="." unique_id=1728058000]
@@ -235,3 +238,17 @@ position = Vector2(450, -87)
 
 [node name="Coin2" parent="." unique_id=2097031149 instance=ExtResource("3_jq78i")]
 position = Vector2(74, -199)
+
+[node name="WorldBorder" parent="." unique_id=2069752206 groups=["spawnpoint_kill_zone"] instance=ExtResource("11_wj73x")]
+position = Vector2(651, 368)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBorder" unique_id=1317140130]
+position = Vector2(-81, -233)
+shape = SubResource("WorldBoundaryShape2D_0unm6")
+
+[node name="WorldBorder2" parent="." unique_id=1117153576 groups=["spawnpoint_kill_zone"] instance=ExtResource("11_wj73x")]
+position = Vector2(649, 462)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBorder2" unique_id=1336571714]
+position = Vector2(-81, -233)
+shape = SubResource("WorldBoundaryShape2D_0unm6")

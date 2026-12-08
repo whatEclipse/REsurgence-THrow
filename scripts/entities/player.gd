@@ -66,10 +66,11 @@ func _process(_delta: float) -> void:
 			holding_left_click = true
 			starting_mouse_pos = get_global_mouse_position()
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-			aim_pivot.rotation = (get_global_mouse_position().angle_to_point(starting_mouse_pos))
-			if not charging:
-				charging = true
-				aim_pivot.visible = true
+			if is_on_floor() and !isDying:
+				aim_pivot.rotation = (get_global_mouse_position().angle_to_point(starting_mouse_pos))
+				if not charging:
+					charging = true
+					aim_pivot.visible = true
 		elif charging:
 			charging = false
 			aim_pivot.visible = false
@@ -86,6 +87,8 @@ func die():
 	velocity = Vector2.ZERO
 	if isDying:
 		return
+	aim_pivot.visible = false
+	charging = false
 	isDying = true
 	SFXManager.play_death()
 	animated_sprite.play("Death")

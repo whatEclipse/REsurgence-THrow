@@ -5,6 +5,8 @@ extends CharacterBody2D
 @onready var aim_pivot: Node2D = $AimPivot
 @onready var arrow: AnimatedSprite2D = $AimPivot/Arrow
 
+const SPAWN_POINT_SCENE = preload("res://scenes/entities/spawn_point.tscn")
+
 const SPEED = 100.0
 const JUMP_VELOCITY = -170.0
 const MAX_CHARGE_DISTANCE = 75
@@ -61,12 +63,12 @@ func _physics_process(delta: float) -> void:
 			c.get_collider().apply_central_impulse(-c.get_normal() * push_force)
 
 func _process(_delta: float) -> void:
-	if isDying == false:
+		var _flag := SPAWN_POINT_SCENE.instantiate()
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and holding_left_click == false:
 			holding_left_click = true
 			starting_mouse_pos = get_global_mouse_position()
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
-			if is_on_floor() and !isDying:
+			if !isDying:
 				aim_pivot.rotation = (get_global_mouse_position().angle_to_point(starting_mouse_pos))
 				if not charging:
 					charging = true
@@ -81,7 +83,7 @@ func _process(_delta: float) -> void:
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_RIGHT) and charging == true:
 			aim_pivot.visible = false
 			
-		
+	
 
 func die():
 	velocity = Vector2.ZERO

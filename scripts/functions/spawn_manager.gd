@@ -35,7 +35,7 @@ func _unhandled_input(event: InputEvent) -> void:
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 			if player:
 				if event.pressed:
-					if player.is_on_floor() and !player.isDying:
+					if !player.isDying:
 						_charging = true
 					starting_mouse_pos = player.get_global_mouse_position()
 				elif _charging:
@@ -64,6 +64,8 @@ func _launch_flag() -> void:
 		return
 
 	if is_instance_valid(current_flag):
+		if current_flag.freeze == false:
+			return
 		current_flag.queue_free()
 
 	var flag := SPAWN_POINT_SCENE.instantiate()

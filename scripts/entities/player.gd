@@ -15,6 +15,7 @@ var push_force = 30
 var charging := false
 var starting_mouse_pos : Vector2
 var holding_left_click = false
+var can_aim = false
 
 var start_position: Vector2
 
@@ -63,14 +64,13 @@ func _physics_process(delta: float) -> void:
 			c.get_collider().apply_central_impulse(-c.get_normal() * push_force)
 
 func _process(_delta: float) -> void:
-		var _flag := SPAWN_POINT_SCENE.instantiate()
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT) and holding_left_click == false:
 			holding_left_click = true
 			starting_mouse_pos = get_global_mouse_position()
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			if !isDying:
 				aim_pivot.rotation = (get_global_mouse_position().angle_to_point(starting_mouse_pos))
-				if not charging:
+				if not charging and can_aim == false:
 					charging = true
 					aim_pivot.visible = true
 		elif charging:

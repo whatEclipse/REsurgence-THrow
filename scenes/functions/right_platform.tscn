@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://pfad7ujgjb3j"]
+
+[ext_resource type="Texture2D" uid="uid://bh4jvtpm5moqu" path="res://assets/decorations/miscellaneous sprites/wood_slab_right.png" id="1_bofbh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_flrxc"]
+size = Vector2(16, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_bofbh"]
+atlas = ExtResource("1_bofbh")
+region = Rect2(0, 0, 16, 8)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_flrxc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_bofbh")
+}],
+"loop": 1,
+"name": &"default",
+"speed": 5.0
+}]
+
+[node name="right platform" type="StaticBody2D" unique_id=1321896001]
+position = Vector2(0, -4)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=240531876]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_flrxc")
+one_way_collision = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2128894892]
+sprite_frames = SubResource("SpriteFrames_flrxc")

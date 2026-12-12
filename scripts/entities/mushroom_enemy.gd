@@ -11,7 +11,7 @@ var direction = 1
 
 # Called every frame. 'delta' is the elapsed time since the previous frame
 func _ready() -> void:
-	if GameData.get_current_level() < 5:
+	if GameData.get_current_level() < 6:
 		animated_sprite_2d.play("normal")
 	else:
 		animated_sprite_2d.play("lava")

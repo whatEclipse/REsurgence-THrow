@@ -11,6 +11,8 @@
 [ext_resource type="PackedScene" uid="uid://b85mbrl31enfv" path="res://scenes/entities/goal.tscn" id="8_0unm6"]
 [ext_resource type="PackedScene" uid="uid://cppl13vbl5a10" path="res://scenes/backgrounds/forest_bg.tscn" id="9_q42ux"]
 [ext_resource type="PackedScene" uid="uid://bues4n1ohyg7a" path="res://scenes/functions/killzone.tscn" id="11_wj73x"]
+[ext_resource type="Texture2D" uid="uid://b1r7xicj8xfit" path="res://assets/decorations/miscellaneous sprites/grass_props.png" id="12_q42ux"]
+[ext_resource type="Texture2D" uid="uid://6jrm5m1gkoqo" path="res://assets/decorations/miscellaneous sprites/flowers_props.png" id="13_wi0qq"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_6p2dc"]
 texture = ExtResource("1_bmgug")
@@ -252,3 +254,19 @@ position = Vector2(649, 462)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="WorldBorder2" unique_id=1336571714]
 position = Vector2(-81, -233)
 shape = SubResource("WorldBoundaryShape2D_0unm6")
+
+[node name="GrassProps" type="Sprite2D" parent="." unique_id=1784890120]
+position = Vector2(251, 28)
+texture = ExtResource("12_q42ux")
+
+[node name="GrassProps2" type="Sprite2D" parent="." unique_id=521501943]
+position = Vector2(490, -36)
+texture = ExtResource("12_q42ux")
+
+[node name="FlowersProps" type="Sprite2D" parent="." unique_id=346866590]
+position = Vector2(325, -196)
+texture = ExtResource("13_wi0qq")
+
+[node name="GrassProps3" type="Sprite2D" parent="." unique_id=507523037]
+position = Vector2(113, -132)
+texture = ExtResource("12_q42ux")

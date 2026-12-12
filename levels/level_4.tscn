@@ -8,8 +8,10 @@
 [ext_resource type="PackedScene" uid="uid://b30xmi50drdro" path="res://scenes/entities/coin.tscn" id="6_fpvgn"]
 [ext_resource type="PackedScene" uid="uid://bues4n1ohyg7a" path="res://scenes/functions/killzone.tscn" id="8_xn6mk"]
 [ext_resource type="PackedScene" uid="uid://ubjnosojgn3m" path="res://scenes/menus/pause_menu.tscn" id="9_nu44e"]
+[ext_resource type="Texture2D" uid="uid://b1r7xicj8xfit" path="res://assets/decorations/miscellaneous sprites/grass_props.png" id="11_8hlpj"]
 [ext_resource type="PackedScene" uid="uid://b85mbrl31enfv" path="res://scenes/entities/goal.tscn" id="11_m516p"]
 [ext_resource type="PackedScene" uid="uid://cremjwkeoeldt" path="res://scenes/entities/mushroom_enemy.tscn" id="12_kx1xp"]
+[ext_resource type="Texture2D" uid="uid://6jrm5m1gkoqo" path="res://assets/decorations/miscellaneous sprites/flowers_props.png" id="12_qhnv2"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ng40l"]
 texture = ExtResource("1_qskt5")
@@ -279,3 +281,19 @@ position = Vector2(80, -192)
 
 [node name="Goal" parent="." unique_id=731644249 instance=ExtResource("11_m516p")]
 position = Vector2(280, 40)
+
+[node name="GrassProps" type="Sprite2D" parent="." unique_id=569118477]
+position = Vector2(72, -228)
+texture = ExtResource("11_8hlpj")
+
+[node name="FlowersProps" type="Sprite2D" parent="." unique_id=1553900746]
+position = Vector2(174, -228)
+texture = ExtResource("12_qhnv2")
+
+[node name="GrassProps2" type="Sprite2D" parent="." unique_id=2059996205]
+position = Vector2(264, -132)
+texture = ExtResource("11_8hlpj")
+
+[node name="FlowersProps2" type="Sprite2D" parent="." unique_id=1523039928]
+position = Vector2(-44, -68)
+texture = ExtResource("12_qhnv2")

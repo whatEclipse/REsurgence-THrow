@@ -9,6 +9,8 @@
 [ext_resource type="PackedScene" uid="uid://bxjn11bv610mo" path="res://scenes/entities/spikes.tscn" id="8_at1ld"]
 [ext_resource type="PackedScene" uid="uid://ubjnosojgn3m" path="res://scenes/menus/pause_menu.tscn" id="8_dfjjl"]
 [ext_resource type="PackedScene" uid="uid://b30xmi50drdro" path="res://scenes/entities/coin.tscn" id="9_at1ld"]
+[ext_resource type="Texture2D" uid="uid://b1r7xicj8xfit" path="res://assets/decorations/miscellaneous sprites/grass_props.png" id="10_vm7no"]
+[ext_resource type="Texture2D" uid="uid://6jrm5m1gkoqo" path="res://assets/decorations/miscellaneous sprites/flowers_props.png" id="11_hbb88"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_52xoc"]
 texture = ExtResource("3_b4j7a")
@@ -135,9 +137,6 @@ sources/0 = SubResource("TileSetAtlasSource_52xoc")
 
 [node name="Game" type="Node2D" unique_id=190928873]
 
-[node name="Goal" parent="." unique_id=731644249 instance=ExtResource("1_ep78u")]
-position = Vector2(932, -104)
-
 [node name="TileMap" type="TileMap" parent="." unique_id=2035739788]
 tile_set = SubResource("TileSet_8ksrx")
 format = 2
@@ -223,3 +222,21 @@ rotation = 4.712389
 
 [node name="Spikes9" parent="." unique_id=1274019857 instance=ExtResource("8_at1ld")]
 position = Vector2(296, -344)
+
+[node name="GrassProps" type="Sprite2D" parent="." unique_id=1556550641]
+position = Vector2(114, -84)
+texture = ExtResource("10_vm7no")
+
+[node name="GrassProps2" type="Sprite2D" parent="." unique_id=2093021858]
+position = Vector2(143, -84)
+rotation = 3.1415927
+scale = Vector2(1, -1)
+texture = ExtResource("10_vm7no")
+
+[node name="FlowersProps" type="Sprite2D" parent="." unique_id=2006103339]
+position = Vector2(252, -148)
+texture = ExtResource("11_hbb88")
+
+[node name="GrassProps3" type="Sprite2D" parent="." unique_id=338740607]
+position = Vector2(248, -308)
+texture = ExtResource("10_vm7no")

@@ -2,7 +2,40 @@
 
 [ext_resource type="Script" uid="uid://dqsu8fulbmwgf" path="res://scripts/entities/mushroom_enemy.gd" id="1_4ra3w"]
 [ext_resource type="Texture2D" uid="uid://dyq851o6wka3l" path="res://assets/characters/mushroom/mushroom_walk_anim_strip_8.png" id="1_7p1mj"]
+[ext_resource type="Texture2D" uid="uid://bi2n5j0p4mw6n" path="res://assets/characters/mushroom/lava_mushroom_spritesheet.png" id="2_7gttp"]
 [ext_resource type="PackedScene" uid="uid://bues4n1ohyg7a" path="res://scenes/functions/killzone.tscn" id="3_5uy6h"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d3f4h"]
+atlas = ExtResource("2_7gttp")
+region = Rect2(0, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ejjaq"]
+atlas = ExtResource("2_7gttp")
+region = Rect2(16, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l4smv"]
+atlas = ExtResource("2_7gttp")
+region = Rect2(32, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xxkbp"]
+atlas = ExtResource("2_7gttp")
+region = Rect2(48, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ncfe4"]
+atlas = ExtResource("2_7gttp")
+region = Rect2(64, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_w62kv"]
+atlas = ExtResource("2_7gttp")
+region = Rect2(80, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_mwjfo"]
+atlas = ExtResource("2_7gttp")
+region = Rect2(96, 0, 16, 16)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n1yrl"]
+atlas = ExtResource("2_7gttp")
+region = Rect2(112, 0, 16, 16)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_g63vu"]
 atlas = ExtResource("1_7p1mj")
@@ -40,6 +73,35 @@ region = Rect2(112, 0, 16, 16)
 animations = [{
 "frames": [{
 "duration": 1.0,
+"texture": SubResource("AtlasTexture_d3f4h")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ejjaq")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_l4smv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xxkbp")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ncfe4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_w62kv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_mwjfo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_n1yrl")
+}],
+"loop": 1,
+"name": &"lava",
+"speed": 12.0
+}, {
+"frames": [{
+"duration": 1.0,
 "texture": SubResource("AtlasTexture_g63vu")
 }, {
 "duration": 1.0,
@@ -64,7 +126,7 @@ animations = [{
 "texture": SubResource("AtlasTexture_34mld")
 }],
 "loop": 1,
-"name": &"walking",
+"name": &"normal",
 "speed": 12.0
 }]
 
@@ -91,9 +153,9 @@ target_position = Vector2(-10, 9)
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=260151096]
 sprite_frames = SubResource("SpriteFrames_8ksrx")
-animation = &"walking"
-autoplay = "walking"
-frame_progress = 0.49566582
+animation = &"lava"
+autoplay = "normal"
+frame_progress = 0.34942067
 
 [node name="Killzone" parent="." unique_id=2069752206 instance=ExtResource("3_5uy6h")]
 

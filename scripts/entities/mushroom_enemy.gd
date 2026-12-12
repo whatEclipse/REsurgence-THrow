@@ -9,7 +9,14 @@ var direction = 1
 @onready var ray_cast_bottom_r: RayCast2D = $RayCastBottomR
 @onready var ray_cast_bottom_l: RayCast2D = $RayCastBottomL
 
-# Called every frame. 'delta' is the elapsed time since the previous frame.
+# Called every frame. 'delta' is the elapsed time since the previous frame
+func _ready() -> void:
+	if GameData.get_current_level() < 5:
+		animated_sprite_2d.play("normal")
+	else:
+		animated_sprite_2d.play("lava")
+	
+
 func _process(delta: float) -> void:
 	if ray_cast_right.is_colliding():
 		direction = -1

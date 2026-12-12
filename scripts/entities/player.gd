@@ -15,7 +15,7 @@ var push_force = 30
 var charging := false
 var starting_mouse_pos : Vector2
 var holding_left_click = false
-var can_aim = false
+
 
 var start_position: Vector2
 
@@ -70,7 +70,7 @@ func _process(_delta: float) -> void:
 		if Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT):
 			if !isDying:
 				aim_pivot.rotation = (get_global_mouse_position().angle_to_point(starting_mouse_pos))
-				if not charging and can_aim == false:
+				if not charging and is_instance_valid(SpawnManager.current_flag) and SpawnManager.current_flag.freeze == true or SpawnManager.current_flag == null:
 					charging = true
 					aim_pivot.visible = true
 		elif charging:

@@ -41,7 +41,6 @@ func _unhandled_input(event: InputEvent) -> void:
 						_charging = true
 					starting_mouse_pos = player.get_global_mouse_position()
 				elif _charging:
-					player.can_aim = true
 					_charging = false
 					_launch_flag()
 		if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_RIGHT and _charging == true:
@@ -68,7 +67,6 @@ func _launch_flag() -> void:
 
 	if is_instance_valid(current_flag):
 		if current_flag.freeze == false:
-			player.can_aim = false
 			player.aim_pivot.visible = false
 			return
 		current_flag.queue_free()
